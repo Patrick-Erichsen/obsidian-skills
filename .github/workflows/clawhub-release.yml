@@ -1,14 +1,8 @@
 name: ClawHub release
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag to publish
-        required: true
-        type: string
+  push:
+    branches: [proof/clawhub-release-1.2.3]
 
 permissions: {}
 
@@ -23,12 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          ref: refs/tags/1.2.3
 
       - name: Check the manifest version matches the tag
         id: manifest
         env:
-          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          TAG: "1.2.3"
         run: |
           version="$(jq -er .version plugins/obsidian/plugin.json)"
           if [[ "$version" != "${TAG#v}" ]]; then
@@ -53,6 +47,4 @@ jobs:
       version: ${{ needs.version.outputs.version }}
       ref: ${{ needs.version.outputs.tag }}
       source_ref: refs/tags/${{ needs.version.outputs.tag }}
-      dry_run: false
-    secrets:
-      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}
+      dry_run: true
