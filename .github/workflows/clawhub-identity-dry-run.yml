@@ -23,10 +23,12 @@ jobs:
       actions: read
       contents: read
       id-token: write
-    uses: openclaw/clawhub/.github/workflows/package-publish.yml@7a6cd3040325c614208b8c87a6b43857dbeb4a0e
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@368c738f9f0cf6f090b28031c9173cc28d7176da
     with:
       dry_run: true
       source: obsidianmd/obsidian-skills@a53f5910cd68e7bad88ea52f2f4eb95b9aa40800
       owner: obsidian
+      name: "@obsidian/obsidian"
+      display_name: Obsidian
       source_path: plugins/obsidian
       version: ${{ needs.version.outputs.version }}
