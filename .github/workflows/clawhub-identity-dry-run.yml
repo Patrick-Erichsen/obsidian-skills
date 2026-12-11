@@ -1,0 +1,32 @@
+name: ClawHub identity dry run
+on:
+  push:
+    branches: [proof/clawhub-publish-workflow-name-inputs]
+
+permissions: {}
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.manifest.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: manifest
+        run: echo "version=$(jq -er '.version' plugins/obsidian/plugin.json)" >> "$GITHUB_OUTPUT"
+
+  preview:
+    needs: version
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@7a6cd3040325c614208b8c87a6b43857dbeb4a0e
+    with:
+      dry_run: true
+      source: obsidianmd/obsidian-skills@a53f5910cd68e7bad88ea52f2f4eb95b9aa40800
+      owner: obsidian
+      source_path: plugins/obsidian
+      version: ${{ needs.version.outputs.version }}
