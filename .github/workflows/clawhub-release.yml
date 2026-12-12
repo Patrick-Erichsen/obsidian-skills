@@ -38,7 +38,7 @@ jobs:
       actions: read
       contents: read
       id-token: write
-    uses: openclaw/clawhub/.github/workflows/package-publish.yml@368c738f9f0cf6f090b28031c9173cc28d7176da
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@9b2fe558d26dd1f73fa7bed106fbc8d8eb93edfd
     with:
       owner: obsidian
       name: "@obsidian/obsidian"
